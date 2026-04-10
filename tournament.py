@@ -1,6 +1,6 @@
 import itertools
 
-from ex0.creatures import FlameFactory, AquaFactory
+from ex0.factories import FlameFactory, AquaFactory
 from ex1.creatures import HealingCreatureFactory, TransformCreatureFactory
 from ex2.strategies import NormalStrategy, DefensiveStrategy, AggressiveStrategy, InvalidStrategyError
 
