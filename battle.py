@@ -14,7 +14,9 @@ def test_factory(factory: CreatureFactory) -> None:
     print(evolved.attack())
 
 
-def test_battle(factory_a: CreatureFactory, factory_b: CreatureFactory) -> None:
+def test_battle(
+    factory_a: CreatureFactory, factory_b: CreatureFactory
+) -> None:
     print("Testing battle")
     creature_a = factory_a.create_base()
     creature_b = factory_b.create_base()

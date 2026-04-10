@@ -1,14 +1,16 @@
 import itertools
 
-from ex0.factories import FlameFactory, AquaFactory
-from ex1.creatures import HealingCreatureFactory, TransformCreatureFactory
-from ex2.strategies import NormalStrategy, DefensiveStrategy, AggressiveStrategy, InvalidStrategyError
+from ex0.factories import AquaFactory, FlameFactory
+from ex1 import HealingCreatureFactory, TransformCreatureFactory
+from ex2.strategies import (AggressiveStrategy, DefensiveStrategy,
+                            InvalidStrategyError, NormalStrategy)
 
 
 def battle(opponents: list[tuple]) -> None:
     """
     Runs a tournament where every opponent fights every other opponent once.
-    opponents: A list of tuples, e.g., [(Factory, Strategy), (Factory, Strategy)]
+    opponents: A list of tuples, e.g.,
+    [(Factory, Strategy), (Factory, Strategy)]
     """
     print("*** Tournament ***")
     print(f"{len(opponents)} opponents involved")
@@ -33,15 +35,15 @@ def battle(opponents: list[tuple]) -> None:
             # Execute the specific strategies for each creature
             strat1.act(fighter1)
             strat2.act(fighter2)
-            
+
         except InvalidStrategyError as e:
-            # If a strategy is incompatible, print the error and abort everything
+            # If a strategy is incompatible, print the error and abort
+            # everything
             print(f"Battle error, aborting tournament: {e}")
-            return  
+            return
 
 
 if __name__ == "__main__":
-    
     # Instantiate all our factories
     flame_fac = FlameFactory()
     aqua_fac = AquaFactory()
@@ -65,7 +67,7 @@ if __name__ == "__main__":
     print("Tournament 1 (error)")
     print("[(Flameling+Aggressive), (Healing+Defensive)]")
     tournament_1 = [
-        (flame_fac, agg_strat), # This will cause an error! Flameling can't transform.
+        (flame_fac, agg_strat),  # This will cause an error!
         (heal_fac, def_strat)
     ]
     battle(tournament_1)

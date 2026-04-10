@@ -5,9 +5,11 @@ from abc import ABC, abstractmethod
 from ex0.creatures import Creature
 from ex1.capabilities import HealCapability, TransformCapability
 
+
 class InvalidStrategyError(Exception):
     """Exception raised when a strategy is used on an incompatible creature."""
     pass
+
 
 class BattleStrategy(ABC):
     @abstractmethod
@@ -20,6 +22,7 @@ class BattleStrategy(ABC):
         """Execute the strategy's battle sequence."""
         pass
 
+
 class NormalStrategy(BattleStrategy):
     def is_valid(self, creature: Creature) -> bool:
         # Suitable for ANY creature
@@ -27,8 +30,11 @@ class NormalStrategy(BattleStrategy):
 
     def act(self, creature: Creature) -> None:
         if not self.is_valid(creature):
-            raise InvalidStrategyError(f"Invalid Creature '{creature.name}' for this normal strategy")
+            raise InvalidStrategyError(
+                f"Invalid Creature '{creature.name}' for this normal strategy"
+            )
         print(creature.attack())
+
 
 class DefensiveStrategy(BattleStrategy):
     def is_valid(self, creature: Creature) -> bool:
@@ -37,11 +43,16 @@ class DefensiveStrategy(BattleStrategy):
 
     def act(self, creature: Creature) -> None:
         if not self.is_valid(creature):
-            raise InvalidStrategyError(f"Invalid Creature '{creature.name}' for this defensive strategy")
+            raise InvalidStrategyError(
+                f"Invalid Creature '{creature.name}' for this defensive"
+                f" strategy"
+            )
         print(creature.attack())
-        # We must tell Python that we are sure this creature has the heal method
+        # We must tell Python that we are sure
+        # this creature has the heal method
         if isinstance(creature, HealCapability):
             print(creature.heal())
+
 
 class AggressiveStrategy(BattleStrategy):
     def is_valid(self, creature: Creature) -> bool:
@@ -50,7 +61,10 @@ class AggressiveStrategy(BattleStrategy):
 
     def act(self, creature: Creature) -> None:
         if not self.is_valid(creature):
-            raise InvalidStrategyError(f"Invalid Creature '{creature.name}' for this aggressive strategy")
+            raise InvalidStrategyError(
+                f"Invalid Creature '{creature.name}' for this"
+                f" aggressive strategy"
+            )
 
         # We must tell Python that we are sure this creature has these methods
         if isinstance(creature, TransformCapability):

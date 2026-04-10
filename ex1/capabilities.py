@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 # Assuming your ex0 exposes Creature, or import it directly from its file
 from ex0.creatures import Creature
 
+
 class HealCapability(ABC):
     @abstractmethod
     def heal(self, target: Creature | None = None) -> str:
